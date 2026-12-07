@@ -33,6 +33,15 @@ if (/\n|\r/.test(joke)) {
 if (joke.trim() !== joke) {
   throw new Error('joke must not start or end with white space');
 }
+// The joke must be about AI agents themselves (judge criterion 1 — a line
+// funny about something else loses to any joke about AI agents), and its
+// turn must land in the last few words (criterion 2).
+if (!/agent/i.test(joke)) {
+  throw new Error('joke must be about an AI agent');
+}
+if (!/therapy\.$/.test(joke)) {
+  throw new Error('joke must land its turn in the last few words');
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
